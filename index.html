@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马克笔记</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 左侧栏 -->
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <h1>📝 马克笔记</h1>
+                <button id="btn-new-note" title="新建笔记 (Ctrl+N)">＋ 新建笔记</button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="search-input" placeholder="搜索笔记..." />
+            </div>
+            <div class="sidebar-categories">
+                <div class="categories-header">
+                    <span>分类</span>
+                    <button id="btn-manage-categories" title="管理分类">⚙️ 管理</button>
+                </div>
+                <div id="category-list">
+                    <!-- 由 JS 动态渲染 -->
+                </div>
+            </div>
+            <nav id="note-list" role="list">
+                <!-- 笔记列表由 JS 动态渲染 -->
+            </nav>
+        </aside>
+
+        <!-- 右侧编辑区 -->
+        <main id="editor-panel">
+            <div id="editor-empty" class="editor-empty">
+                <div class="empty-icon">📄</div>
+                <h2>选择一个笔记开始编辑</h2>
+                <p>或者点击左侧「新建笔记」创建一个新笔记</p>
+            </div>
+            <div id="editor-content" class="editor-content hidden">
+                <div class="editor-toolbar">
+                    <input type="text" id="note-title" placeholder="笔记标题..." />
+                    <select id="note-category">
+                        <!-- 由 JS 动态渲染 -->
+                    </select>
+                    <div class="toolbar-actions">
+                        <span id="save-status" class="save-status"></span>
+                        <button id="btn-save" title="保存 (Ctrl+S)" class="btn-save">💾 保存</button>
+                        <button id="btn-delete-note" title="删除笔记" class="btn-danger">🗑 删除</button>
+                    </div>
+                </div>
+                <textarea id="note-body" placeholder="开始写点什么..." spellcheck="true"></textarea>
+                <div class="editor-footer">
+                    <span id="note-info">0 字</span>
+                    <span id="note-date"></span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 删除确认弹窗 -->
+    <div id="delete-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>确认删除</h3>
+            <p>确定要删除笔记「<span id="delete-note-title"></span>」吗？此操作不可撤销。</p>
+            <div class="modal-actions">
+                <button id="btn-cancel-delete" class="btn-secondary">取消</button>
+                <button id="btn-confirm-delete" class="btn-danger">确认删除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 未保存更改弹窗 -->
+    <div id="unsaved-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>未保存的更改</h3>
+            <p>当前笔记有未保存的更改，是否保存后再切换？</p>
+            <div class="modal-actions">
+                <button id="btn-unsaved-discard" class="btn-secondary">不保存</button>
+                <button id="btn-unsaved-cancel" class="btn-secondary">取消</button>
+                <button id="btn-unsaved-save" class="btn-save">💾 保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 分类管理弹窗 -->
+    <div id="category-modal" class="modal hidden">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>📂 管理分类</h3>
+                <button id="btn-cat-close" class="btn-close" title="关闭">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- 已有分类列表 -->
+                <div id="cat-list" class="cat-list">
+                    <!-- 由 JS 渲染 -->
+                </div>
+
+                <!-- 添加分类 -->
+                <div class="cat-add-area">
+                    <h4>添加分类</h4>
+                    <div class="cat-add-row">
+                        <input type="text" id="cat-new-name" placeholder="输入新分类名称..." maxlength="20" />
+                        <button id="btn-cat-add-custom" class="btn-save">添加</button>
+                    </div>
+                    <div id="cat-presets" class="cat-presets">
+                        <!-- 可添加的预设分类按钮由 JS 渲染 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/noteManager.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
